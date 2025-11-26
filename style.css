@@ -1,0 +1,395 @@
+/* RESET E CONFIGURAÇÕES GLOBAIS */
+:root {
+    --fundo-principal: #0A0A10; /* Preto Profundo */
+    --texto-principal: #F5F5F5; /* Off-White */
+    --acento-neon-azul: #00D0FF; /* Azul Elétrico */
+    --acento-neon-roxo: #8A2BE2; /* Roxo Profundo */
+    --fonte-principal: 'Poppins', sans-serif;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* RESET E CONFIGURAÇÕES GLOBAIS */
+:root {
+    --fundo-principal: #0A0A10; /* Preto Profundo */
+    --texto-principal: #F5F5F5; /* Off-White */
+    --acento-neon-azul: #00D0FF; /* Azul Elétrico */
+    --acento-neon-roxo: #8A2BE2; /* Roxo Profundo */
+    --fonte-principal: 'Poppins', sans-serif;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: var(--fonte-principal);
+    background-color: var(--fundo-principal); /* Cor de fundo caso a imagem não carregue */
+    color: var(--texto-principal);
+    line-height: 1.6;
+    overflow-x: hidden; /* Evita barra de rolagem horizontal */
+
+    /* --- NOVAS PROPRIEDADES PARA A IMAGEM DE FUNDO --- */
+    background-image: url('background.jpg'); /* Caminho para a sua imagem */
+    background-size: cover; /* Cobre todo o elemento, cortando se necessário */
+    background-position: center center; /* Centraliza a imagem no fundo */
+    background-attachment: fixed; /* Mantém a imagem fixa enquanto o conteúdo rola */
+    background-repeat: no-repeat; /* Garante que a imagem não se repita */
+
+    /* Adiciona um overlay escuro sobre a imagem para garantir a legibilidade do texto */
+    position: relative; /* Necessário para o pseudo-elemento overlay */
+    z-index: 1; /* Garante que o conteúdo fique acima do overlay */
+}
+
+/* Pseudo-elemento para criar o overlay escuro sobre a imagem de fundo */
+body::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.7); /* Overlay preto com 70% de opacidade */
+    z-index: -1; /* Coloca o overlay abaixo do conteúdo, mas acima do background */
+}
+
+a {
+    text-decoration: none;
+    color: var(--acento-neon-azul);
+}
+
+/* -------------------------------------- */
+/* 1. HERO SECTION (Abertura) */
+/* Removendo o background do hero para que a imagem global apareça */
+/* -------------------------------------- */
+
+.hero {
+    min-height: 100vh;
+    /* REMOVIDO: background linear-gradient e radial-gradient para mostrar a imagem global */
+    
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 20px;
+}
+
+/* ... o restante do seu CSS continua aqui ... */
+
+a {
+    text-decoration: none;
+    color: var(--acento-neon-azul);
+}
+
+/* -------------------------------------- */
+/* 1. HERO SECTION (Abertura) */
+/* -------------------------------------- */
+
+.hero {
+    /* Define a altura mínima da tela inteira para o bloco Hero */
+    min-height: 100vh; 
+    
+    /* Configuração da imagem de fundo (simulando Wireframe/Rede Neural) */
+    background: 
+        radial-gradient(circle at 50% 50%, rgba(0, 208, 255, 0.1) 0%, transparent 70%),
+        linear-gradient(135deg, var(--fundo-principal) 0%, #1a1a2e 100%);
+    
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 20px;
+}
+
+.hero-content {
+    max-width: 900px;
+    z-index: 10; /* Garante que o conteúdo fique acima do fundo */
+}
+
+/* Título Principal (H1) */
+.headline {
+    font-size: 4rem; /* Tamanho grande para impacto */
+    font-weight: 900; /* Extra bold */
+    margin-bottom: 20px;
+    
+    /* Efeito Neon de Texto */
+    color: var(--acento-neon-azul);
+    text-shadow: 0 0 15px rgba(0, 208, 255, 0.7), 0 0 25px rgba(0, 208, 255, 0.5);
+    line-height: 1.1;
+}
+
+/* Sub-Headline */
+.sub-headline {
+    font-size: 1.5rem;
+    font-weight: 300;
+    margin-bottom: 40px;
+    color: var(--texto-principal);
+    max-width: 600px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+/* -------------------------------------- */
+/* 2. CTA BUTTON (Botão de Chamada) */
+/* -------------------------------------- */
+
+.cta-button {
+    display: inline-block;
+    padding: 18px 35px;
+    font-size: 1.2rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    border-radius: 50px; /* Botão arredondado */
+    transition: all 0.3s ease;
+    cursor: pointer;
+    letter-spacing: 0.5px;
+
+    /* Gradiente Neon */
+    background: linear-gradient(90deg, var(--acento-neon-azul) 0%, var(--acento-neon-roxo) 100%);
+    color: var(--fundo-principal); /* Cor do texto no botão é escura */
+    border: none;
+    box-shadow: 0 0 20px rgba(0, 208, 255, 0.5); /* Sombra para simular o brilho */
+}
+
+.cta-button:hover {
+    /* Efeito ao passar o mouse: aumenta o brilho e o botão */
+    transform: scale(1.05);
+    box-shadow: 0 0 30px rgba(0, 208, 255, 0.8), 0 0 50px rgba(138, 43, 226, 0.6);
+}
+
+/* -------------------------------------- */
+/* 3. RESPONSIVIDADE BÁSICA (Mobile) */
+/* -------------------------------------- */
+
+@media (max-width: 768px) {
+    .headline {
+        font-size: 2.5rem;
+    }
+
+    .sub-headline {
+        font-size: 1.1rem;
+    }
+
+    .cta-button {
+        padding: 15px 30px;
+        font-size: 1rem;
+    }
+}
+
+/* -------------------------------------- */
+/* 4. SEÇÕES E RODAPÉ */
+/* -------------------------------------- */
+.section {
+    padding: 80px 20px;
+    text-align: center;
+}
+
+footer {
+    padding: 20px;
+    text-align: center;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    font-size: 0.8rem;
+    color: #aaa;
+}
+/* -------------------------------------- */
+/* 5. BLOCO SOLUÇÃO (Cards de Benefícios) */
+/* -------------------------------------- */
+
+.solution-block {
+    padding: 80px 20px;
+    text-align: center;
+    background-color: #1a1a2e; /* Um tom ligeiramente mais claro que o fundo principal para contraste */
+}
+
+.solution-title {
+    font-size: 2.5rem;
+    font-weight: 700;
+    margin-bottom: 20px;
+    color: var(--acento-neon-azul);
+}
+
+.solution-text {
+    font-size: 1.2rem;
+    max-width: 800px;
+    margin: 0 auto 50px auto;
+    color: #ccc;
+}
+
+/* Container dos Cartões */
+.cards-container {
+    display: flex;
+    gap: 30px;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 10px;
+}
+
+/* Estilo Individual do Cartão */
+.card {
+    flex: 1; /* Faz com que todos os cartões tenham largura igual */
+    background-color: var(--fundo-principal); /* Fundo preto para destaque */
+    padding: 40px 25px;
+    border-radius: 12px;
+    border: 1px solid rgba(0, 208, 255, 0.2); /* Borda sutil de neon */
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card:hover {
+    transform: translateY(-10px); /* Leve levantamento no hover */
+    box-shadow: 0 10px 30px rgba(0, 208, 255, 0.3); /* Brilho acentuado */
+}
+
+.card h3 {
+    font-size: 1.5rem;
+    font-weight: 600;
+    margin-bottom: 15px;
+    color: var(--texto-principal);
+}
+
+.card-icon {
+    font-size: 3rem; /* Emojis grandes para impacto visual */
+    display: block;
+    margin-bottom: 20px;
+    /* Adiciona uma sombra suave para simular o brilho do emoji */
+    text-shadow: 0 0 10px rgba(255, 255, 255, 0.5); 
+}
+
+/* -------------------------------------- */
+/* 6. RESPONSIVIDADE PARA CARTÕES */
+/* -------------------------------------- */
+
+@media (max-width: 992px) {
+    .cards-container {
+        /* Empilha os cartões verticalmente em telas menores */
+        flex-direction: column; 
+    }
+    .solution-title {
+        font-size: 2rem;
+    }
+}
+/* -------------------------------------- */
+/* 7. BLOCO DADOS ESTATÍSTICOS (Métricas) */
+/* -------------------------------------- */
+
+.data-block {
+    padding: 100px 20px;
+    text-align: center;
+    background-color: var(--fundo-principal);
+}
+
+.data-title {
+    font-size: 2.2rem;
+    font-weight: 700;
+    margin-bottom: 15px;
+    color: var(--texto-principal);
+}
+
+.data-text {
+    font-size: 1.1rem;
+    max-width: 800px;
+    margin: 0 auto 60px auto;
+    color: #aaa;
+}
+
+/* Container das Métricas */
+.metrics-container {
+    display: flex;
+    justify-content: space-around;
+    gap: 30px;
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+.metric {
+    flex: 1;
+    padding: 20px;
+    border-right: 1px solid rgba(0, 208, 255, 0.1); /* Separador sutil */
+    text-align: center;
+}
+
+/* Remove a borda do último elemento */
+.metric:last-child {
+    border-right: none;
+}
+
+.metric-number {
+    display: block;
+    font-size: 3.5rem;
+    font-weight: 900;
+    margin-bottom: 5px;
+    /* Destaque Neon */
+    color: var(--acento-neon-azul);
+    text-shadow: 0 0 10px rgba(0, 208, 255, 0.5);
+}
+
+.metric-label {
+    font-size: 1rem;
+    font-weight: 300;
+    color: #ccc;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+/* Destaque para a Métrica Principal */
+.metric.highlight .metric-number {
+    color: var(--acento-neon-roxo); /* Cor diferente para destaque */
+    text-shadow: 0 0 15px var(--acento-neon-roxo);
+}
+
+
+/* -------------------------------------- */
+/* 8. BLOCO CTA FINAL */
+/* -------------------------------------- */
+
+.cta-final-block {
+    padding: 80px 20px;
+    text-align: center;
+    background-color: #1a1a2e; /* Contraste com o bloco de dados */
+}
+
+.cta-final-block h2 {
+    font-size: 2.5rem;
+    margin-bottom: 15px;
+    color: var(--texto-principal);
+}
+
+.cta-final-block p {
+    font-size: 1.2rem;
+    max-width: 700px;
+    margin: 0 auto 40px auto;
+    color: #ccc;
+}
+
+/* Estilo do Botão Final (Reutiliza a classe .cta-button) */
+.final-cta {
+    padding: 22px 45px; /* Botão ligeiramente maior */
+    font-size: 1.4rem;
+}
+
+/* -------------------------------------- */
+/* 9. RESPONSIVIDADE PARA MÉTRICAS */
+/* -------------------------------------- */
+
+@media (max-width: 600px) {
+    .metrics-container {
+        /* Empilha as métricas em telas muito pequenas */
+        flex-direction: column;
+        gap: 40px;
+    }
+    .metric {
+        border-right: none;
+        border-bottom: 1px solid rgba(0, 208, 255, 0.1);
+    }
+    .metric:last-child {
+        border-bottom: none;
+    }
+    .metric-number {
+        font-size: 3rem;
+    }
+}
